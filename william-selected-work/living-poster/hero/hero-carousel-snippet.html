@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Hero carousel — drop-in for william-selected-work.pages.dev</title>
+<style>
+/* ============================================================
+   HERO CAROUSEL — drop-in for william-selected-work.pages.dev
+   Paste the HTML into .hero-visual (replacing the SVG diagram),
+   add the CSS after assets/site.css, add the JS after assets/site.js.
+   Files needed in assets/hero/:
+     living-poster-1400x980.mp4   (desktop, 10:7, 15fps, 26s)
+     living-poster-720x900.mp4    (mobile, 4:5, 12fps, 26s — already made)
+     living-poster-1400x980-poster.jpg (poster frame, t=4s)
+   ============================================================ */
+.hero-carousel{position:relative;width:100%;height:100%;border-radius:12px;overflow:hidden;
+  box-shadow:0 18px 50px rgba(2,8,20,.45);background:#f6f1e3}
+.hero-carousel video{display:block;width:100%;height:100%;object-fit:cover;background:#f6f1e3}
+.hero-carousel-ui{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;
+  align-items:flex-end;padding:10px 12px;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(10,16,28,.55))}
+.hero-dots{display:flex;gap:8px;pointer-events:auto}
+.hero-dots button{border:1px solid rgba(255,255,255,.65);background:rgba(10,16,28,.45);color:#fff;
+  font:600 10px/1 "DejaVu Sans Mono",monospace;letter-spacing:.08em;
+  padding:7px 10px;border-radius:20px;cursor:pointer;backdrop-filter:blur(4px)}
+.hero-dots button[aria-selected="true"]{background:#fff;color:#121212;border-color:#fff}
+.hero-dots button:focus-visible{outline:2px solid #8be2c4;outline-offset:2px}
+.hero-timer{font:10px "DejaVu Sans Mono",monospace;color:rgba(255,255,255,.85);letter-spacing:.08em}
+/* Mobile: the slot is short and wide (320px tall), so the landscape cut would
+   crop. Swap to the vertical 4:5 cut and let the slot grow to match it. */
+@media (max-width:680px){
+  .hero-visual{height:auto !important;aspect-ratio:4/5;max-width:400px}
+  .hero-carousel{aspect-ratio:4/5}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-dots button{transition:none}
+}
+</style></head><body>
+
+<!-- ============ HTML: replaces the inside of .hero-visual ============ -->
+<div class="hero-carousel" data-hero-carousel>
+  <video class="hero-carousel-video" muted loop playsinline preload="metadata"
+    poster="assets/hero/living-poster-1400x980-poster.jpg" data-autoplay
+    aria-label="Animated portfolio poster: 16 projects, counting up by theme">
+    <source src="assets/hero/living-poster-1400x980.mp4" type="video/mp4" media="(min-width: 681px)">
+    <source src="assets/hero/living-poster-720x900.mp4" type="video/mp4" media="(max-width: 680px)">
+  </video>
+  <div class="hero-carousel-ui">
+    <div class="hero-dots" role="tablist" aria-label="Portfolio chapters">
+      <button type="button" role="tab" data-seek="0"  aria-selected="true">01 ENTERPRISE</button>
+      <button type="button" role="tab" data-seek="9"  aria-selected="false">02 MULTIMODAL</button>
+      <button type="button" role="tab" data-seek="18" aria-selected="false">03 MODELS</button>
+    </div>
+    <span class="hero-timer" data-hero-timer>0:00 / 0:26</span>
+  </div>
+</div>
+
+<script>
+/* ============ JS: chapter carousel (same conventions as site.js) ============
+   - Autoplay only in view, only if motion is OK (site.js data-autoplay pattern)
+   - 3 chapters, one per theme: 0s Enterprise, 9s Multimodal, 18s Models
+   - Auto-advance every 9s; pause on hover / focus / hidden tab
+   - Clicking a dot seeks the video; reduced-motion users get the poster frame
+     and manual dots only (no autoplay, no auto-advance). */
+(function () {
+  var root = document.querySelector('[data-hero-carousel]');
+  if (!root) return;
+  var video = root.querySelector('video');
+  var dots = Array.prototype.slice.call(root.querySelectorAll('[data-seek]'));
+  var timer = root.querySelector('[data-hero-timer]');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var CHAPTERS = [0, 9, 18], STEP = 9, LOOP = 26, current = 0, advanceId = null;
+
+  function fmt(s) { return '0:' + String(Math.floor(s)).padStart(2, '0'); }
+  function mark(i) {
+    current = i;
+    dots.forEach(function (b, j) { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+  }
+  function go(i, user) {
+    mark((i + CHAPTERS.length) % CHAPTERS.length);
+    try { video.currentTime = CHAPTERS[current]; } catch (e) {}
+    if (user) restart();
+  }
+  function restart() {
+    stop();
+    if (!reduceMotion && !document.hidden) advanceId = setInterval(function () { go(current + 1); }, STEP * 1000);
+  }
+  function stop() { if (advanceId) { clearInterval(advanceId); advanceId = null; } }
+  dots.forEach(function (b, i) { b.addEventListener('click', function () { go(i, true); }); });
+  video.addEventListener('timeupdate', function () {
+    var t = video.currentTime || 0;
+    if (timer) timer.textContent = fmt(t) + ' / 0:26';
+    mark(t < 9 ? 0 : t < 18 ? 1 : 2);
+  });
+  root.addEventListener('mouseenter', stop);
+  root.addEventListener('mouseleave', restart);
+  root.addEventListener('focusin', stop);
+  root.addEventListener('focusout', restart);
+  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : restart(); });
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) { video.pause(); stop(); return; }
+        var p = video.play(); if (p && p.catch) p.catch(function () {});
+        restart();
+      });
+    }, { threshold: 0.4 }).observe(root);
+  }
+})();
+</script>
+</body></html>

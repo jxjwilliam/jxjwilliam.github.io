@@ -1,0 +1,21 @@
+# macOS metadata
+.DS_Store
+._*
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies and generated caches
+node_modules/
+.cache/
+.codex/
+.agents/
+.vscode/
+.idea/
+*.log
+
+# Python caches
+__pycache__/
+*.py[cod]

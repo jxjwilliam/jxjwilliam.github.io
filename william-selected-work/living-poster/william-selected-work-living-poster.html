@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>William Jiang — GenAI Solution Portfolio · Living Poster</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#e8e2d0;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;
+    font-family:"DejaVu Sans","Noto Sans CJK SC",sans-serif;color:#121212}
+  .stage{width:720px;max-width:100vw;transform-origin:top center}
+  .poster{width:720px;height:900px;background:#f6f1e3;border:3px solid #121212;padding:10px 10px 0;position:relative;overflow:hidden}
+  .pill{display:inline-block;background:#121212;color:#fff;border-radius:13px;padding:5px 14px;
+    font:700 12px "DejaVu Sans Mono",monospace;letter-spacing:.5px}
+  .top{display:flex;justify-content:space-between;align-items:center}
+  .top span{font:700 11px "DejaVu Sans Mono",monospace}
+  h1{font-size:31px;margin:8px 0 2px}
+  .sub{font-size:16px}
+  .tags{font:11px "DejaVu Sans Mono",monospace;color:#6e695a;margin-top:6px;letter-spacing:1px}
+  .counters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  .ctr{background:#fff;border:2px solid #121212;border-radius:8px;text-align:center;padding:6px 0 5px;position:relative;overflow:hidden}
+  .ctr::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--c)}
+  .ctr b{display:block;font:700 18px "DejaVu Sans Mono",monospace}
+  .ctr span{font:700 8px "DejaVu Sans Mono",monospace;color:#6e695a;letter-spacing:.5px}
+  .strip{display:flex;justify-content:space-between;font:700 12px "DejaVu Sans Mono",monospace;margin:10px 0 8px}
+  .strip span:last-child{color:#6e695a;font-weight:400;font-size:11px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .card{background:#fff;border:2px solid #121212;border-radius:12px;padding:10px;height:196px;position:relative;overflow:hidden}
+  .badge{display:inline-block;border-radius:6px;color:#fff;font:700 12px "DejaVu Sans Mono",monospace;padding:4px 7px;vertical-align:top}
+  .ct{font-weight:700;font-size:15px;margin-left:6px}
+  .cs{font:10px "DejaVu Sans Mono",monospace;color:#6e695a;margin:2px 0 0 48px}
+  .mono{font-family:"DejaVu Sans Mono",monospace}
+  .small{font:10px "DejaVu Sans Mono",monospace;color:#6e695a}
+  .bar-row{display:flex;align-items:center;gap:8px;margin-top:9px;font:700 11px "DejaVu Sans Mono",monospace}
+  .bar{flex:1;height:12px;background:#e8e3d4;border-radius:6px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:6px}
+  .timer{font:700 36px "DejaVu Sans Mono",monospace}
+  .chk{display:inline-flex;align-items:center;gap:5px;font:11px "DejaVu Sans Mono",monospace;margin:8px 14px 0 0;color:#6e695a}
+  .chk.done{color:#121212}
+  .chk b{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid #6e695a;text-align:center;line-height:13px;font-size:10px}
+  .chk.done b{background:#22c55e;border-color:#22c55e;color:#fff}
+  .step{display:flex;align-items:center;gap:8px;padding:2px 0;font:11px "DejaVu Sans Mono",monospace;color:#b9b29c}
+  .step .n{width:24px;height:18px;border-radius:4px;background:#e8e3d4;color:#fff;text-align:center;line-height:18px;font-weight:700}
+  .step.on,.step.done{color:#121212}
+  .step .tick{margin-left:auto;color:#22c55e;font-weight:700}
+  .ready{position:absolute;right:10px;bottom:10px;background:#22c55e;color:#fff;border-radius:10px;
+    font:700 10px "DejaVu Sans Mono",monospace;padding:4px 10px;display:none}
+  .ready.show{display:block}
+  .marquee{position:absolute;left:6px;right:6px;bottom:36px;height:36px;background:#121212;overflow:hidden;white-space:nowrap}
+  .marquee .track{display:inline-block;color:#fff;font:14px "DejaVu Sans Mono",monospace;line-height:36px;will-change:transform}
+  .foot{position:absolute;left:16px;right:16px;bottom:8px;display:flex;justify-content:space-between;
+    font:700 11px "DejaVu Sans Mono",monospace}
+  .foot span:last-child{color:#6e695a;font-weight:400}
+  .donut-wrap{display:flex;gap:14px;align-items:center;margin-top:8px}
+  .demo-dots i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#e8e3d4;margin-right:8px}
+  .demo-dots i.on{background:#121212}
+</style></head><body>
+<div class="stage"><div class="poster" id="poster">
+  <div class="top"><span class="pill">WILLIAM JIANG</span><span>VANCOUVER, CANADA</span></div>
+  <h1>GenAI Solution Portfolio</h1>
+  <div class="sub">Turning model capability into useful products.</div>
+  <div class="tags">PRODUCT SOLUTIONS &nbsp;·&nbsp; GENAI &nbsp;·&nbsp; MULTIMODAL</div>
+  <div class="counters">
+    <div class="ctr" style="--c:#00a6a6"><b id="c-projects">0</b><span>PROJECTS</span></div>
+    <div class="ctr" style="--c:#ff6b4a"><b id="c-ent">0</b><span>ENTERPRISE</span></div>
+    <div class="ctr" style="--c:#8b5cf6"><b id="c-multi">0</b><span>MULTIMODAL</span></div>
+    <div class="ctr" style="--c:#3b82f6"><b id="c-models">0</b><span>MODELS</span></div>
+  </div>
+  <div class="strip"><span>SOLUTION VIEW — From capability to customer outcome</span><span>16 PROJECTS · 1 PORTFOLIO</span></div>
+  <div class="grid">
+    <div class="card">
+      <span class="badge" style="background:#00a6a6">01</span><span class="ct">ai-documents</span>
+      <div class="cs">AgenticOmni · enterprise RAG</div>
+      <svg width="210" height="92" viewBox="0 0 210 92" style="margin-top:6px">
+        <g stroke="#e8e3d4" stroke-width="2"><line x1="105" y1="46" x2="22" y2="14"/><line x1="105" y1="46" x2="66" y2="8"/><line x1="105" y1="46" x2="155" y2="10"/><line x1="105" y1="46" x2="190" y2="30"/><line x1="105" y1="46" x2="44" y2="84"/><line x1="105" y1="46" x2="160" y2="86"/></g>
+        <g><circle cx="22" cy="14" r="7" fill="#00a6a6"/><circle cx="66" cy="8" r="7" fill="#ff6b4a"/><circle cx="155" cy="10" r="7" fill="#ffc400"/><circle cx="190" cy="30" r="7" fill="#ff5ca8"/><circle cx="44" cy="84" r="7" fill="#8b5cf6"/><circle cx="160" cy="86" r="7" fill="#3b82f6"/></g>
+        <circle cx="105" cy="46" r="20" fill="#ff6b4a" stroke="#121212" stroke-width="2"/>
+        <text x="105" y="50" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">RAG</text>
+      </svg>
+      <div style="position:absolute;right:12px;top:56px" class="mono">
+        <div style="font-weight:700;font-size:11px">ZOOM <span id="zoom">100</span>%</div>
+        <div class="small" style="margin-top:4px">ETL → RAG<br>hybrid +<br>Graph RAG</div>
+        <div style="font-weight:700;font-size:11px;margin-top:4px">formats <span id="formats">0</span>/4</div>
+        <div class="small">PDF DOCX<br>TXT image</div>
+      </div>
+      <div class="small" style="position:absolute;left:10px;bottom:8px">Human-in-the-Loop · multi-tenant</div>
+    </div>
+    <div class="card">
+      <span class="badge" style="background:#ff6b4a">02</span><span class="ct">ai-invoices</span>
+      <div class="cs">AgenticAP · invoice agent</div>
+      <div class="bar-row"><span>EXTRACT</span><div class="bar"><i id="b-ext" style="background:#00a6a6;width:18%"></i></div><span id="p-ext">18%</span></div>
+      <div class="bar-row"><span>VERIFY&nbsp;&nbsp;</span><div class="bar"><i id="b-ver" style="background:#3b82f6;width:12%"></i></div><span id="p-ver">12%</span></div>
+      <div class="bar-row"><span>DEDUP&nbsp;&nbsp;&nbsp;</span><div class="bar"><i id="b-ded" style="background:#22c55e;width:8%"></i></div><span id="p-ded">8%</span></div>
+      <div class="mono" style="font-size:11px;margin-top:12px">PDF · Excel · image → structured fields</div>
+      <div class="small" style="margin-top:4px">self-correcting · content-hash · GL / ERP next</div>
+      <div class="ready" id="ready">✓ READY</div>
+    </div>
+    <div class="card">
+      <span class="badge" style="background:#ffc400">03</span><span class="ct">auto-bidder</span>
+      <div class="cs">AutoBidder · proposal agent</div>
+      <div style="display:flex;gap:14px;margin-top:8px">
+        <div class="timer" id="timer">30:00</div>
+        <div><div style="font-weight:700;font-size:11px">proposal time</div>
+        <div class="mono" style="font-size:11px;color:#ff6b4a">30 min → 2 min</div>
+        <div class="small" style="margin-top:2px">RAG + agents<br>sec-level go / no-go</div></div>
+      </div>
+      <div id="bidchecks" style="margin-top:6px"></div>
+      <div class="small" style="position:absolute;left:10px;bottom:8px">pipeline <span id="bid-n">0</span>/4 · KPI dashboard · ISC-aligned</div>
+    </div>
+    <div class="card">
+      <span class="badge" style="background:#ff5ca8">04</span><span class="ct">wenyan2video</span>
+      <div class="cs">AIGC video · 文言文 → 短视频</div>
+      <div id="steps" style="margin-top:6px"></div>
+      <div class="small" style="position:absolute;left:10px;bottom:8px">lian-huan-ai · 三国白描连环画 + 历史解说</div>
+    </div>
+    <div class="card">
+      <span class="badge" style="background:#8b5cf6">05</span><span class="ct">jinyong-lora-1</span>
+      <div class="cs">Qwen2.5-7B · QLoRA fine-tune</div>
+      <div class="donut-wrap">
+        <svg width="104" height="104" viewBox="0 0 104 104">
+          <circle cx="52" cy="52" r="44" fill="none" stroke="#e8e3d4" stroke-width="14"/>
+          <circle id="donut" cx="52" cy="52" r="44" fill="none" stroke="#8b5cf6" stroke-width="14"
+            stroke-dasharray="276.5" stroke-dashoffset="276.5" transform="rotate(-90 52 52)" stroke-linecap="round"/>
+          <text x="52" y="50" text-anchor="middle" font-size="15" font-weight="700" font-family="DejaVu Sans Mono,monospace"><tspan id="novels">0</tspan>/15</text>
+          <text x="52" y="66" text-anchor="middle" font-size="10" fill="#6e695a" font-family="DejaVu Sans Mono,monospace">novels</text>
+        </svg>
+        <div><div style="font-weight:700;font-size:12px">金庸 15 部武侠小说</div>
+        <div class="small" style="margin-top:2px">GGUF / Ollama<br>AutoDL · RTX 4090</div>
+        <div style="font-weight:700;font-size:11px;margin-top:6px">OCR trio:</div>
+        <div class="small">wuxia-jiangyunxing-2<br>sanguo-ocr-text-3</div></div>
+      </div>
+      <div class="small" style="position:absolute;left:10px;bottom:8px">vertical right-to-left text · 繁 → 简</div>
+    </div>
+    <div class="card">
+      <span class="badge" style="background:#3b82f6">06</span><span class="ct">multimodal</span>
+      <div class="cs">Whodunit · Companions · hairstyle</div>
+      <div style="font-weight:700;font-size:12px;margin-top:8px" id="demo-title">Whodunit — voice murder mystery</div>
+      <div class="small" id="demo-sub">6 cases · 3 EN + 3 ZH · PWA</div>
+      <div id="demo-bars" style="margin-top:6px"></div>
+      <div style="position:absolute;left:10px;bottom:8px;display:flex;align-items:center;gap:8px">
+        <span class="demo-dots" id="dots"><i class="on"></i><i></i><i></i></span>
+        <span class="small">+ yuan_kuocheng-5 · GPT-SoVITS voice</span>
+      </div>
+    </div>
+  </div>
+  <div class="marquee"><span class="track" id="mq">TURNING MODEL CAPABILITY INTO USEFUL PRODUCTS &nbsp;■&nbsp; ai-invoices &nbsp;■&nbsp; ai-documents &nbsp;■&nbsp; auto-bidder &nbsp;■&nbsp; lian-huan-ai &nbsp;■&nbsp; wenyan2video &nbsp;■&nbsp; Site-ChatBot-Wiki &nbsp;■&nbsp; jinyong-lora-1 &nbsp;■&nbsp; wuxia-jiangyunxing-2 &nbsp;■&nbsp; sanguo-ocr-text-3 &nbsp;■&nbsp; yuan_kuocheng-5 &nbsp;■&nbsp; AI Companions &nbsp;■&nbsp; AI 创业合伙人 &nbsp;■&nbsp; nsfw-app &nbsp;■&nbsp; hairstyle &nbsp;■&nbsp; Whodunit &nbsp;■&nbsp; 16x9-4 &nbsp;■&nbsp; </span></div>
+  <div class="foot"><span>WILLIAM JIANG · william-selected-work.pages.dev</span><span>SILENT · 26S LOOP</span></div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const easeOut=p=>{p=Math.max(0,Math.min(1,p));return 1-Math.pow(1-p,3)};
+const easeInOut=p=>{p=Math.max(0,Math.min(1,p));return p*p*(3-2*p)};
+const count=(t,s,d,tot)=>t>s?Math.round(tot*easeOut((t-s)/d)):0;
+const steps=[["1 Story","文言文故事"],["2 Script","改写脚本"],["3 Voice","配音"],["4 Image","生成画面"],["5 Video","剪辑成片"]];
+const stepColors=["#00a6a6","#ff6b4a","#ff5ca8","#8b5cf6","#3b82f6"];
+$("steps").innerHTML=steps.map((s,i)=>`<div class="step" id="st${i}"><span class="n">${i+1}</span><span>${s[0]}</span><span>${s[1]}</span><span class="tick"></span></div>`).join("");
+const bids=["Monitor","Match","Draft","Submit"];
+$("bidchecks").innerHTML=bids.map((b,i)=>`<span class="chk" id="bc${i}"><b>✓</b>${b}</span>`).join("");
+const demos=[
+ ["Whodunit — voice murder mystery","6 cases · 3 EN + 3 ZH · PWA",[["CASES",1,"#00a6a6"],["VOICES",.8,"#ff5ca8"],["PWA",.9,"#3b82f6"]]],
+ ["AI Companions — chat + memory","streaming chat · voice · portrait",[["CHAT",.95,"#00a6a6"],["MEMORY",.75,"#8b5cf6"],["VOICE",.85,"#ff6b4a"]]],
+ ["hairstyle — PhotoMaker → mp4","face kept · ComfyUI · 阿里云 OSS",[["FACE",.9,"#22c55e"],["STYLE",.8,"#ffc400"],["VIDEO",.7,"#3b82f6"]]]];
+const mq=$("mq"); mq.innerHTML+=mq.innerHTML;
+let unitW=0; requestAnimationFrame(()=>{unitW=mq.scrollWidth/2});
+function tick(){
+  const t=(performance.now()/1000)%26;
+  $("c-projects").textContent=count(t,0,4,16);
+  $("c-ent").textContent=count(t,.5,4,5);
+  $("c-multi").textContent=count(t,1,4,8);
+  $("c-models").textContent=count(t,1.5,4,3);
+  $("zoom").textContent=Math.round(100+95*easeOut(t/15));
+  $("formats").textContent=Math.max(0,Math.min(4,Math.floor(easeOut(t/10)*4.999)));
+  const ex=Math.min(.97,.18+.79*easeOut(t/18)), ve=Math.min(.94,.12+.82*easeOut(Math.max(0,t-2)/18)), de=Math.min(.91,.08+.83*easeOut(Math.max(0,t-4)/18));
+  $("b-ext").style.width=(ex*100)+"%"; $("p-ext").textContent=Math.round(ex*100)+"%";
+  $("b-ver").style.width=(ve*100)+"%"; $("p-ver").textContent=Math.round(ve*100)+"%";
+  $("b-ded").style.width=(de*100)+"%"; $("p-ded").textContent=Math.round(de*100)+"%";
+  $("ready").classList.toggle("show",ex>=.9);
+  const secs=Math.round((30-28*easeInOut(t/22))*60);
+  $("timer").textContent=String(Math.floor(secs/60)).padStart(2,"0")+":"+String(secs%60).padStart(2,"0");
+  const bn=Math.min(4,Math.max(0,Math.floor((t-1)/5)));
+  $("bid-n").textContent=bn;
+  bids.forEach((_,i)=>$("bc"+i).classList.toggle("done",i<bn));
+  const st=Math.min(4,Math.floor(t/5.2));
+  steps.forEach((_,i)=>{
+    const el=$("st"+i); el.classList.toggle("on",i===st); el.classList.toggle("done",i<st);
+    el.querySelector(".n").style.background=(i===st||i<st)?stepColors[i]:"#e8e3d4";
+    el.querySelector(".tick").textContent=i<st?"✓":"";
+  });
+  const nov=Math.round(15*easeInOut(t/24));
+  $("novels").textContent=nov;
+  $("donut").style.strokeDashoffset=276.5*(1-nov/15);
+  const di=Math.floor(t/8.666)%3, df=easeOut((t%8.666)/3);
+  $("demo-title").textContent=demos[di][0]; $("demo-sub").textContent=demos[di][1];
+  $("demo-bars").innerHTML=demos[di][2].map(r=>`<div class="bar-row"><span>${r[0]}&nbsp;&nbsp;</span><div class="bar"><i style="background:${r[2]};width:${Math.round((r[1]*df+.05)*100)}%"></i></div></div>`).join("");
+  document.querySelectorAll("#dots i").forEach((d,i)=>d.classList.toggle("on",i===di));
+  if(unitW) mq.style.transform=`translateX(${-(t*30)%unitW}px)`;
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+// fit to viewport width
+function fit(){const s=document.querySelector(".stage");const w=Math.min(720,window.innerWidth);s.style.transform=`scale(${w/720})`;}
+addEventListener("resize",fit); fit();
+</script></body></html>
