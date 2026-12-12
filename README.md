@@ -5,9 +5,9 @@ This is the independent GitHub Pages site for `https://jxjwilliam.github.io/`.
 ## Pages
 
 - `/` — bilingual AI consulting and full-stack engineering profile.
-- `/william-selected-work/` — bilingual selected-work portfolio, built from the local project list and media in that folder.
+- `/william-selected-work/` — bilingual selected-work portfolio, sourced from the local project and media in that folder.
 
-Both pages are plain static HTML, CSS, and JavaScript. The root page does not redirect. The portfolio page is served from this repository path. The Cloudflare `pages.dev` websites are references only; this project has no Cloudflare deployment or routing configuration.
+Both pages are plain static HTML, CSS, and JavaScript. The root page does not redirect. The portfolio source is kept in this repository's `william-selected-work/` folder. The Cloudflare `pages.dev` websites are references only; this project has no Cloudflare deployment or routing configuration.
 
 ## Content sources
 
@@ -17,4 +17,4 @@ Both pages are plain static HTML, CSS, and JavaScript. The root page does not re
 
 The portfolio video frames preserve each source video's proportions. The hero uses its landscape version on desktop and portrait version on mobile, while the X-Muse clip is shown in a complete 16:9 frame.
 
-Open `index.html` directly or serve this directory as static files to preview it. GitHub Pages can publish the directory as-is from the repository root.
+Open `index.html` directly or serve this directory as static files to preview it. The root site publishes from this repository's `main` branch. GitHub reserves the `/william-selected-work/` project-site path for the separate `jxjwilliam/william-selected-work` repository, so its Pages workflow publishes a ZIP built from the local `william-selected-work/` folder. This keeps both GitHub Pages sites separate from the Cloudflare Pages references.

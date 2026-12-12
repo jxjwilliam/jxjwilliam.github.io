@@ -14,4 +14,4 @@ This folder is the local source for the GitHub Pages route `/william-selected-wo
 - `assets/project-previews/` — local preview art used by the 16 project cards.
 - `living-poster/` and `hero-video/` — original local media source folders retained in the project.
 
-The `pages.dev` portfolio is a visual reference only. This page is served as static files from this repository path. It does not redirect to Cloudflare or request media from Cloudflare at runtime. Project cards use wide image previews, accent tints, and visible technology tags; technical profiles expand in place.
+The `pages.dev` portfolio is a visual reference only. This folder is the local source for `/william-selected-work/`; the separate `jxjwilliam/william-selected-work` GitHub Pages workflow publishes a ZIP built from these site files and assets because GitHub reserves the project-site path for that repository. The page does not redirect to Cloudflare or request media from Cloudflare at runtime. Project cards use wide image previews, accent tints, and visible technology tags; technical profiles expand in place.
