@@ -37,6 +37,7 @@ Keep display copy in both `en` and `zh` in `client/src/lib/translations.ts`. The
 The preview is deliberately wide. `object-cover` crops the image into a `2:1` box on small screens and a `2.2:1` box from `sm` up. Set `object-position` when a screenshot's focal point needs to move.
 
 ```tsx
+{% raw %}
 <a
   href={`https://github.com/williamjxj/${project.repo}`}
   target="_blank"
@@ -64,6 +65,7 @@ The preview is deliberately wide. `object-cover` crops the image into a `2:1` bo
     {/* Localized title and description, tags, language, and GitHub badges. */}
   </div>
 </a>
+{% endraw %}
 ```
 
 `accent` needs to be a six-digit hex value because the overlay adds alpha by appending `55`. Keep the screenshot itself visible: the top tint and bottom gradient should add atmosphere and readability without obscuring important UI.
