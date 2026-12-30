@@ -25,3 +25,33 @@
     window.location.href = `mailto:jxjwilliam@gmail.com?subject=${subject}&body=${body}`;
   });
 })();
+
+(() => {
+  const slides = [...document.querySelectorAll('.gallery-slide')];
+  const dots = [...document.querySelectorAll('.gallery-progress i')];
+  const play = document.querySelector('[data-play]');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let index = 0;
+  let playing = !reduced.matches;
+  let timer;
+  const show = (next) => {
+    index = (next + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.hidden = i !== index;
+      slide.classList.toggle('active', i === index);
+      dots[i].classList.toggle('active', i === index);
+    });
+  };
+  const schedule = () => {
+    clearInterval(timer);
+    play.textContent = playing ? 'Ⅱ' : '▶';
+    play.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+    if (playing && !document.hidden) timer = setInterval(() => show(index + 1), 6500);
+  };
+  document.querySelector('[data-prev]').addEventListener('click', () => {show(index - 1); schedule();});
+  document.querySelector('[data-next]').addEventListener('click', () => {show(index + 1); schedule();});
+  play.addEventListener('click', () => {playing = !playing; schedule();});
+  document.addEventListener('visibilitychange', schedule);
+  reduced.addEventListener('change', () => {playing = !reduced.matches; schedule();});
+  schedule();
+})();
